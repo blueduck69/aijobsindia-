@@ -8,7 +8,7 @@ export default function SiteHeader() {
         <Link to="/" className="flex items-center gap-2.5">
           <LogoMark className="size-9 shrink-0" />
           <span className="font-display text-[15px] leading-none tracking-tight sm:text-base">
-            <span className="text-brand">AI</span> Jobs World
+            <span className="text-brand">AI</span> Jobs India
           </span>
         </Link>
 

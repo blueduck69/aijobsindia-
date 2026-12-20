@@ -4,7 +4,7 @@ const sections = [
   {
     title: "What we collect",
     body: [
-      "AI Jobs World collects the information you give us when you post a role or contact us: company name, role details, salary range, application link or email, and the email address you use to reach us.",
+      "AI Jobs India collects the information you give us when you post a role or contact us: company name, role details, salary range, application link or email, and the email address you use to reach us.",
       "We also collect basic, anonymous usage data such as page views and which listings are opened, so we can see which roles candidates actually read. We do not build advertising profiles.",
     ],
   },
@@ -30,13 +30,13 @@ const sections = [
   {
     title: "Your rights",
     body: [
-      "You can ask us to correct or delete the information we hold about you, or to send you a copy of it. Email hello@aijobsworld.example and we will respond within 30 days.",
+      "You can ask us to correct or delete the information we hold about you, or to send you a copy of it. Email hello@aijobsindia.example and we will respond within 30 days.",
     ],
   },
   {
     title: "Contact",
     body: [
-      "Questions about this policy go to hello@aijobsworld.example. We are a small team and a human reads every message.",
+      "Questions about this policy go to hello@aijobsindia.example. We are a small team and a human reads every message.",
     ],
   },
 ];

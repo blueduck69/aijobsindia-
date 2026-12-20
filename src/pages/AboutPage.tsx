@@ -13,10 +13,10 @@ export default function AboutPage() {
           built for people who ship
         </p>
         <h1 className="mt-3 font-display text-[clamp(2.2rem,5.5vw,3.75rem)] leading-[0.95] tracking-tight">
-          About AI Jobs World
+          About AI Jobs India
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          AI Jobs World is a focused jobs board for AI, machine learning and generative AI work.
+          AI Jobs India is a focused jobs board for AI, machine learning and generative AI work.
           Every posting shows the salary range, the level and the actual job, so candidates can
           decide whether to apply before they spend an afternoon on a cover letter.
         </p>
@@ -90,10 +90,10 @@ export default function AboutPage() {
           Email us and a human will reply.
         </p>
         <a
-          href="mailto:hello@aijobsworld.example"
+          href="mailto:hello@aijobsindia.example"
           className="mt-5 inline-block border-2 border-highlight bg-highlight px-5 py-2.5 text-sm font-bold text-ink shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
         >
-          hello@aijobsworld.example
+          hello@aijobsindia.example
         </a>
       </section>
     </div>

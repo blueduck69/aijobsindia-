@@ -19,7 +19,7 @@ const companyLinks: FooterLink[] = [
 
 const siteLinks: FooterLink[] = [
   { label: "About", to: "/about" },
-  { label: "Contact", to: "mailto:hello@aijobsworld.example", external: true },
+  { label: "Contact", to: "mailto:hello@aijobsindia.example", external: true },
   { label: "Privacy", to: "/privacy" },
   { label: "Terms", to: "/terms" },
   { label: "Admin", to: "/" },
@@ -60,11 +60,11 @@ export default function SiteFooter() {
             <Link to="/" className="flex items-center gap-3">
               <LogoMark className="size-10 shrink-0" />
               <span className="font-display text-base leading-none tracking-tight">
-                <span className="text-highlight">AI</span> Jobs World
+                <span className="text-highlight">AI</span> Jobs India
               </span>
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">
-              The global jobs board for AI, machine learning and generative AI careers.
+              The India-focused jobs board for AI, machine learning and generative AI careers.
             </p>
           </div>
 
@@ -76,8 +76,8 @@ export default function SiteFooter() {
 
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 AI Jobs World. Built for AI &amp; ML builders worldwide.</p>
-          <p className="tracking-[0.06em] text-white/70">AI JOBSWORLD — aijobsworld.com</p>
+          <p>© 2026 AI Jobs India. Built for AI &amp; ML builders in India.</p>
+          <p className="tracking-[0.06em] text-white/70">AI JOBSINDIA — aijobsindia.com</p>
         </div>
       </div>
     </footer>

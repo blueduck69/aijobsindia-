@@ -4,7 +4,7 @@ const sections = [
   {
     title: "Using the board",
     body: [
-      "AI Jobs World is provided as-is for browsing and posting AI and machine learning roles. You may use it for lawful purposes only and must not attempt to disrupt the service or scrape it in a way that degrades it for others.",
+      "AI Jobs India is provided as-is for browsing and posting AI and machine learning roles. You may use it for lawful purposes only and must not attempt to disrupt the service or scrape it in a way that degrades it for others.",
     ],
   },
   {
@@ -17,7 +17,7 @@ const sections = [
   {
     title: "Applications",
     body: [
-      "AI Jobs World does not process applications. When you apply, you are sent to the employer's own link or email address, and their terms and privacy policy apply from that point.",
+      "AI Jobs India does not process applications. When you apply, you are sent to the employer's own link or email address, and their terms and privacy policy apply from that point.",
     ],
   },
   {
@@ -36,7 +36,7 @@ const sections = [
   {
     title: "Contact",
     body: [
-      "Questions about these terms go to hello@aijobsworld.example.",
+      "Questions about these terms go to hello@aijobsindia.example.",
     ],
   },
 ];
