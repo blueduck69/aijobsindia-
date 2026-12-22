@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import JobCard from "../components/JobCard";
 import { jobs } from "../data/jobs";
-import { formatPosted, formatSalary } from "../lib/format";
+import { formatPosted, formatSalary, hasSalary } from "../lib/format";
 import NotFoundPage from "./NotFoundPage";
 
 export default function JobPage() {
@@ -14,6 +14,7 @@ export default function JobPage() {
     return <NotFoundPage />;
   }
 
+  const salaried = hasSalary(job);
   const related = jobs.filter((item) => item.id !== job.id && item.category === job.category);
   const alsoHiring = (related.length > 0 ? related : jobs.filter((item) => item.id !== job.id)).slice(
     0,
@@ -38,7 +39,13 @@ export default function JobPage() {
             </h1>
 
             <ul className="mt-5 flex flex-wrap gap-2">
-              {[job.workplace, job.seniority, job.category, formatPosted(job.postedDaysAgo)].map(
+              {[
+                job.workplace,
+                job.seniority,
+                job.category,
+                formatPosted(job.postedDaysAgo),
+                ...(job.applyUrl ? ["Live listing"] : []),
+              ].map(
                 (label) => (
                   <li
                     key={label}
@@ -54,7 +61,7 @@ export default function JobPage() {
               <span>{job.location}</span>
               <span aria-hidden="true" className="h-3 border-l border-line" />
               <span className="font-semibold text-ink tabular-nums">{formatSalary(job)}</span>
-              <span>per year (INR), base</span>
+              {salaried && <span>per year (INR), base</span>}
             </p>
           </header>
 
@@ -108,26 +115,49 @@ export default function JobPage() {
 
         <aside>
           <div className="border-2 border-ink bg-card p-5 shadow-hard lg:sticky lg:top-24">
-            <p className="text-sm text-muted">Base salary (INR, LPA)</p>
-            <p className="mt-1 font-display text-xl tabular-nums">{formatSalary(job)}</p>
+            <p className="text-sm text-muted">
+              {salaried ? "Base salary (INR, LPA)" : "Salary"}
+            </p>
+            <p className="mt-1 font-display text-xl tabular-nums">
+              {salaried ? formatSalary(job) : "Not disclosed"}
+            </p>
 
-            <button
-              type="button"
-              onClick={() => setApplied(true)}
-              className="mt-5 w-full border-2 border-ink bg-brand px-4 py-3 font-bold text-white shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
-            >
-              Apply for this role
-            </button>
-
-            {applied ? (
-              <p className="mt-3 border-2 border-ink bg-wash p-3 text-xs leading-relaxed">
-                This is a sample posting, so the application was not sent anywhere. Connect a real
-                applicant tracking system to collect applications.
-              </p>
+            {job.applyUrl ? (
+              <>
+                <a
+                  href={job.applyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 block w-full border-2 border-ink bg-brand px-4 py-3 text-center font-bold text-white shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
+                >
+                  Apply on company site ↗
+                </a>
+                <p className="mt-3 text-xs leading-relaxed text-muted">
+                  Live public listing from the employer's official job board. The apply button
+                  opens that page in a new tab.
+                </p>
+              </>
             ) : (
-              <p className="mt-3 text-xs leading-relaxed text-muted">
-                Sample posting. Applications are not sent anywhere on this demo board.
-              </p>
+              <>
+                <button
+                  type="button"
+                  onClick={() => setApplied(true)}
+                  className="mt-5 w-full border-2 border-ink bg-brand px-4 py-3 font-bold text-white shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
+                >
+                  Apply for this role
+                </button>
+
+                {applied ? (
+                  <p className="mt-3 border-2 border-ink bg-wash p-3 text-xs leading-relaxed">
+                    This is a sample posting, so the application was not sent anywhere. Connect a
+                    real applicant tracking system to collect applications.
+                  </p>
+                ) : (
+                  <p className="mt-3 text-xs leading-relaxed text-muted">
+                    Sample posting. Applications are not sent anywhere on this demo board.
+                  </p>
+                )}
+              </>
             )}
 
             <dl className="mt-5 space-y-2 border-t-2 border-line pt-4 text-sm">

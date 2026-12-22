@@ -1,7 +1,9 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { categories, jobs, seniorities } from "../data/jobs";
-import { formatLakhs, formatSalary } from "../lib/format";
+import { formatLakhs, formatSalary, hasSalary } from "../lib/format";
+
+type PaidJob = Parameters<typeof formatSalary>[0] & { salaryMin: number; salaryMax: number };
 
 type Band = {
   label: string;
@@ -12,10 +14,12 @@ type Band = {
 };
 
 export default function SalaryGuidePage() {
+  const paidJobs = useMemo<PaidJob[]>(() => jobs.filter(hasSalary), []);
+
   const bySeniority = useMemo<Band[]>(() => {
     return seniorities
       .map((level): Band | null => {
-        const subset = jobs.filter((job) => job.seniority === level);
+        const subset = paidJobs.filter((job) => job.seniority === level);
         if (subset.length === 0) return null;
         return {
           label: level,
@@ -29,12 +33,12 @@ export default function SalaryGuidePage() {
         };
       })
       .filter((band): band is Band => band !== null);
-  }, []);
+  }, [paidJobs]);
 
   const byCategory = useMemo<Band[]>(() => {
     return categories
       .map((category): Band | null => {
-        const subset = jobs.filter((job) => job.category === category);
+        const subset = paidJobs.filter((job) => job.category === category);
         if (subset.length === 0) return null;
         return {
           label: category,
@@ -48,19 +52,19 @@ export default function SalaryGuidePage() {
         };
       })
       .filter((band): band is Band => band !== null);
-  }, []);
+  }, [paidJobs]);
 
   const topPaying = useMemo(
-    () => [...jobs].sort((a, b) => b.salaryMax - a.salaryMax).slice(0, 6),
-    [],
+    () => [...paidJobs].sort((a, b) => b.salaryMax - a.salaryMax).slice(0, 6),
+    [paidJobs],
   );
 
-  const lowest = Math.min(...jobs.map((job) => job.salaryMin));
-  const highest = Math.max(...jobs.map((job) => job.salaryMax));
+  const lowest = Math.min(...paidJobs.map((job) => job.salaryMin));
+  const highest = Math.max(...paidJobs.map((job) => job.salaryMax));
   const average = Math.round(
-    jobs.reduce((sum, job) => sum + (job.salaryMin + job.salaryMax) / 2, 0) / jobs.length,
+    paidJobs.reduce((sum, job) => sum + (job.salaryMin + job.salaryMax) / 2, 0) / paidJobs.length,
   );
-  const remoteJobs = jobs.filter((job) => job.workplace === "Remote");
+  const remoteJobs = paidJobs.filter((job) => job.workplace === "Remote");
   const remoteAverage = Math.round(
     remoteJobs.reduce((sum, job) => sum + (job.salaryMin + job.salaryMax) / 2, 0) /
       remoteJobs.length,
@@ -76,8 +80,8 @@ export default function SalaryGuidePage() {
           India AI salary guide
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          Base salary ranges from the roles currently open on the board in India, grouped by
-          seniority and discipline. All figures are annual base salary in Indian rupees (INR), in
+          Base salary ranges from the roles open on the board in India that share a salary, grouped
+          by seniority and discipline. All figures are annual base salary in Indian rupees (INR), in
           lakhs per annum (LPA): ₹10L means ₹10 lakh a year. Figures are base pay, before equity
           and bonus.
         </p>

@@ -17,9 +17,9 @@ export default function AboutPage() {
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
           AI Jobs India is a focused jobs board for AI, machine learning and generative AI work
-          across India. Every posting shows the salary range in INR, the level and the actual job,
-          so candidates can decide whether to apply before they spend an afternoon on a cover
-          letter.
+          across India. Postings show the level, the actual job and the salary range in INR when
+          the employer shares it, so candidates can decide whether to apply before they spend an
+          afternoon on a cover letter.
         </p>
       </section>
 
@@ -65,7 +65,7 @@ export default function AboutPage() {
         <h2 className="font-display text-2xl tracking-tight">Principles</h2>
         <ul className="mt-5 space-y-3">
           {[
-            "Salaries are public. A posting without an INR salary range is not a complete posting.",
+            "Salaries are public. We ask every posting for an INR range and show it when the employer shares one.",
             "Roles are described by the work, not by buzzwords.",
             "Featured placement is paid and clearly labelled, never disguised as organic ranking.",
             "The board stays small enough that a candidate can read every role in a sitting.",

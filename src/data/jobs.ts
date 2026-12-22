@@ -18,12 +18,14 @@ export type Job = {
   workplace: Workplace;
   seniority: Seniority;
   category: Category;
-  /** Annual base salary in lakhs of Indian rupees (LPA). */
-  salaryMin: number;
-  salaryMax: number;
+  /** Annual base salary in lakhs of Indian rupees (LPA). Omitted when the employer does not share it. */
+  salaryMin?: number;
+  salaryMax?: number;
   tags: string[];
   postedDaysAgo: number;
   featured?: boolean;
+  /** Official application page for public listings from employer job boards. */
+  applyUrl?: string;
   description: string[];
   responsibilities: string[];
   requirements: string[];
@@ -41,6 +43,247 @@ export const categories: Category[] = [
 ];
 
 export const jobs: Job[] = [
+  {
+    id: "gitlab-senior-ai-engineer-agent-foundations",
+    title: "Senior Software Engineer, AI Engineering: Agent Foundations",
+    company: "GitLab",
+    initials: "GL",
+    brandColor: "#fc6d26",
+    location: "Bengaluru, Karnataka",
+    workplace: "Remote",
+    seniority: "Senior",
+    category: "Applied AI",
+    tags: ["Python", "LangGraph", "AI agents", "Evaluations"],
+    postedDaysAgo: 1,
+    applyUrl: "https://job-boards.greenhouse.io/gitlab/jobs/8987961002",
+    description: [
+      "GitLab is hiring a Senior AI Engineer for its Agent Foundations stage. You will build the backend systems that let GitLab Duo agents work across the software delivery lifecycle.",
+      "The role works mostly in Python or Go, with some Ruby, and uses frameworks such as LangGraph. You will own projects from defining the customer problem with Product Management through to shipping and measuring agent performance in production.",
+    ],
+    responsibilities: [
+      "Lead projects from proposal to production, including technical design and delivery scope.",
+      "Build shared components for tool use, context management and failure recovery when models or tools fail.",
+      "Use evaluations, customer feedback and production data on success rates, latency and cost to guide improvements.",
+      "Design and review gRPC, GraphQL and REST interfaces for the GitLab monolith, editor extensions and Duo CLI.",
+    ],
+    requirements: [
+      "Strong backend engineering experience in Python or Go, with Ruby as a plus.",
+      "Hands-on experience building LLM agents or agent workflows in production.",
+      "Experience with evaluations and reliability testing for AI systems.",
+      "Clear written communication and the ability to lead projects across teams.",
+    ],
+  },
+  {
+    id: "sigmoid-lead-mlops-llmops",
+    title: "Lead - MLOps & LLMOps",
+    company: "Sigmoid",
+    initials: "SG",
+    brandColor: "#1b5bff",
+    location: "Bengaluru, Karnataka",
+    workplace: "Hybrid",
+    seniority: "Lead",
+    category: "Infrastructure",
+    tags: ["MLOps", "Kubernetes", "Databricks", "LLMOps"],
+    postedDaysAgo: 1,
+    applyUrl: "https://job-boards.greenhouse.io/sigmoid/jobs/8995057002",
+    description: [
+      "Sigmoid is a data engineering and AI services firm. Its Ops practice runs DataOps, DevOps, MLOps and LLMOps for Fortune 1000 clients.",
+      "You will take clients' ML models and GenAI applications from notebook to production, and lead the engineers who build model pipelines, serving and monitoring. This is a hands-on lead role, with the first 2 to 3 months embedded in a project team.",
+    ],
+    responsibilities: [
+      "Build CI/CD/CT pipelines for models, including training, validation, registry, promotion and rollback.",
+      "Run model serving on Kubernetes or managed endpoints with canary releases, autoscaling and drift monitoring.",
+      "Take RAG and agentic applications to production with evaluation harnesses, guardrails, tracing and LLM gateways.",
+      "Lead and mentor 4 to 6 engineers, and support pre-sales with estimates and proofs of concept.",
+    ],
+    requirements: [
+      "3+ years taking ML models to production, not only building them.",
+      "Experience with model registries and deployment on MLflow, SageMaker, Azure ML or Vertex AI.",
+      "Containers plus Kubernetes or managed model serving, and CI/CD pipelines you built yourself.",
+      "Production-quality Python and SQL, with monitoring and drift detection experience in production.",
+    ],
+  },
+  {
+    id: "earnin-senior-applied-ai-engineer",
+    title: "Senior Applied AI Engineer",
+    company: "EarnIn",
+    initials: "EI",
+    brandColor: "#0f766e",
+    location: "Bengaluru, Karnataka",
+    workplace: "Hybrid",
+    seniority: "Senior",
+    category: "Applied AI",
+    tags: ["AI agents", "Evals", "Python", "Production ML"],
+    postedDaysAgo: 4,
+    applyUrl: "https://job-boards.greenhouse.io/earnin/jobs/8469961",
+    description: [
+      "EarnIn helps people access their earnings as they earn them. The company is putting AI agents to work across analytics, marketing and member experience.",
+      "These agents take actions and make decisions for people who depend on EarnIn to access their pay. You will own agents end to end, from the first conversation with a team to the evaluation that says the agent is ready to ship.",
+    ],
+    responsibilities: [
+      "Own production agents end to end, including tooling, review and shipping decisions.",
+      "Build evaluation suites that measure agent quality, reliability and safety before release.",
+      "Partner with analytics, marketing, compliance and product engineering on new use cases.",
+      "Write production software that supports agents operating under financial regulatory guardrails.",
+    ],
+    requirements: [
+      "4+ years of software engineering or applied AI experience.",
+      "Experience building and shipping LLM-based agents or workflows in production.",
+      "Strong engineering judgment for testing, review and safe deployment.",
+      "Clear communication with non-technical partners across the company.",
+    ],
+  },
+  {
+    id: "earnin-senior-ml-engineer",
+    title: "Senior Machine Learning Engineer",
+    company: "EarnIn",
+    initials: "EI",
+    brandColor: "#0f766e",
+    location: "Bengaluru, Karnataka",
+    workplace: "Hybrid",
+    seniority: "Senior",
+    category: "Machine Learning",
+    tags: ["Python", "Causal inference", "MLOps", "LTV prediction"],
+    postedDaysAgo: 6,
+    applyUrl: "https://job-boards.greenhouse.io/earnin/jobs/8477627",
+    description: [
+      "EarnIn is hiring a Senior ML Engineer to design, build and operate production ML systems for marketing. The role sits with Marketing, Growth, Product and Data Platform partners in the Bengaluru office two days a week.",
+      "You will work on acquisition and bid optimisation, conversion propensity, customer lifetime value, churn and lifecycle personalisation, and prove impact with careful measurement.",
+    ],
+    responsibilities: [
+      "Design, build and launch ML models for marketing use cases such as LTV, churn and next-best-action.",
+      "Build causal inference and measurement capabilities: uplift modelling, incrementality tests and attribution.",
+      "Productionise models end to end, with feature pipelines, CI/CD, automated retraining and monitoring.",
+      "Explore GenAI workflows for creative variants and audience insights with evaluation controls.",
+    ],
+    requirements: [
+      "MS or PhD preferred in Computer Science, Statistics or a related field.",
+      "Strong experience shipping and operating production ML models.",
+      "Experience with experiment design, causal inference or attribution methods.",
+      "Comfortable working with marketing, growth and product stakeholders.",
+    ],
+  },
+  {
+    id: "smartsheet-ai-ml-ops-senior-engineer",
+    title: "AI/ML Ops Senior Engineer",
+    company: "Smartsheet",
+    initials: "SM",
+    brandColor: "#0369a1",
+    location: "Bengaluru, Karnataka",
+    workplace: "Hybrid",
+    seniority: "Senior",
+    category: "Infrastructure",
+    tags: ["MLOps", "Kubernetes", "MLflow", "Databricks"],
+    postedDaysAgo: 11,
+    applyUrl: "https://job-boards.greenhouse.io/smartsheet/jobs/8441284",
+    description: [
+      "Smartsheet unites human teams with AI agents to manage work at scale. The AI/ML Ops team builds and maintains the platforms and pipelines that run models in production.",
+      "The role covers model deployment, CI/CD, infrastructure, observability and governance across a large enterprise SaaS platform.",
+    ],
+    responsibilities: [
+      "Package and deploy AI/ML services to production so they are reproducible and observable.",
+      "Build automated CI/CD pipelines and provision infrastructure with Docker, Kubernetes or serverless platforms.",
+      "Monitor model performance, data drift and latency, and automate retraining workflows.",
+      "Manage deployment of foundation models, fine-tuning workflows and RAG stacks with vector databases.",
+    ],
+    requirements: [
+      "7 to 12 years designing and maintaining reliable AI/ML Ops platforms or pipelines.",
+      "Experience with Databricks Lakehouse, MLflow, Unity Catalog and vector search.",
+      "Hands-on cloud experience on AWS, Azure or GCP, with GPU and cost optimisation skills.",
+      "Experience with AI/ML frameworks such as LangChain or LangGraph for pipeline integration.",
+    ],
+  },
+  {
+    id: "cohere-health-applied-scientist",
+    title: "Applied Scientist",
+    company: "Cohere Health",
+    initials: "CH",
+    brandColor: "#7c3aed",
+    location: "Hyderabad, Telangana",
+    workplace: "Hybrid",
+    seniority: "Mid",
+    category: "Research",
+    tags: ["LLMs", "PyTorch", "Clinical ML", "Information retrieval"],
+    postedDaysAgo: 11,
+    applyUrl: "https://job-boards.greenhouse.io/coherehealth/jobs/8232385003",
+    description: [
+      "Cohere Health is building AI capabilities for clinical workflows. As an Applied Scientist II, you will develop, evaluate and deploy models that automate and augment complex clinical work.",
+      "The team owns the full applied ML lifecycle, from problem framing and experimentation to partnering with AI Engineering on deployment and monitoring.",
+    ],
+    responsibilities: [
+      "Analyse healthcare data and independently design, develop and deliver clinical ML models.",
+      "Work on document understanding, information retrieval and clinical decision automation.",
+      "Build reliable and scalable production ML systems with feature engineering and statistical analysis.",
+      "Partner with product managers, statisticians, clinicians and clinical analysts.",
+    ],
+    requirements: [
+      "2+ years of full-time professional experience in machine learning.",
+      "MS in computer science, machine learning, computational linguistics, statistics or a similar field.",
+      "Hands-on experience with LLMs, including context engineering or fine-tuning small models.",
+      "Advanced Python and familiarity with PyTorch.",
+    ],
+  },
+  {
+    id: "aera-technology-associate-data-scientist",
+    title: "Associate Data Scientist, Modeling & Pipelines",
+    company: "Aera Technology",
+    initials: "AT",
+    brandColor: "#b45309",
+    location: "Pune, Maharashtra",
+    workplace: "Hybrid",
+    seniority: "Junior",
+    category: "Data",
+    tags: ["Python", "Pandas", "SQL", "scikit-learn"],
+    postedDaysAgo: 13,
+    applyUrl:
+      "https://jobs.lever.co/aeratechnology/82c617f3-333b-4e91-b45c-f7990a2a8530",
+    description: [
+      "Aera Technology builds a Decision Intelligence platform that automates decisions for large enterprises. The Data Science and Machine Learning team works on modelling, analytics and pipelines.",
+      "This is an early-career role for someone who can turn ambiguous business questions into clear analytical and modelling problems.",
+    ],
+    responsibilities: [
+      "Translate ambiguous business questions into analytical and modelling problems with product and domain experts.",
+      "Run exploratory data analysis on complex and incomplete datasets to validate quality and frame hypotheses.",
+      "Design features, select modelling approaches such as regression, tree models or time series, and benchmark alternatives.",
+      "Write clean Python code and notebooks for analysis, experimentation and sharing results.",
+    ],
+    requirements: [
+      "Bachelor's or Master's degree in Computer Science, Statistics, Mathematics, Data Science or a related field.",
+      "1 to 3 years of data science, analysis or ML engineering experience, or strong project and internship work.",
+      "Strong Python with pandas, NumPy and common ML libraries.",
+      "Solid experience with exploratory data analysis and statistical analysis.",
+    ],
+  },
+  {
+    id: "truecaller-senior-data-scientist-decisioning",
+    title: "Senior Data Scientist (Decisioning)",
+    company: "Truecaller",
+    initials: "TC",
+    brandColor: "#1b5bff",
+    location: "Bengaluru, Karnataka",
+    workplace: "Hybrid",
+    seniority: "Senior",
+    category: "Data",
+    tags: ["Ranking", "Propensity models", "Bandits", "Python"],
+    postedDaysAgo: 15,
+    applyUrl: "https://job-boards.greenhouse.io/truecaller/jobs/8456210",
+    description: [
+      "Truecaller builds trust in communication for hundreds of millions of users. Its Revenue Intelligence group runs production ML across ads, premium, messaging and spam.",
+      "The Decisioning squad builds the models that choose which campaign each user sees and what an impression is worth. You will own production models end to end, starting with propensity and audience models.",
+    ],
+    responsibilities: [
+      "Own a set of production models end to end, including how they are built, evaluated and improved.",
+      "Build multi-task conversion models and audience and propensity models for ads, premium and messaging.",
+      "Work on a real-time contextual bandit that learns from every click and conversion.",
+      "Spend most of your time on the data, model code and experiment results.",
+    ],
+    requirements: [
+      "2+ years of applied data science or machine learning experience on production systems.",
+      "Strong Python and SQL, with experience in ranking, recommendation or propensity modelling.",
+      "Experience designing and analysing online experiments.",
+      "A hands-on mindset and ownership of model quality in production.",
+    ],
+  },
   {
     id: "kaveri-ai-senior-ml-engineer",
     title: "Senior ML Engineer",

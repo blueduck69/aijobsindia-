@@ -32,7 +32,9 @@ export default function JobsPage() {
     });
 
     return [...filtered].sort((a, b) =>
-      sort === "salary" ? b.salaryMax - a.salaryMax : a.postedDaysAgo - b.postedDaysAgo,
+      sort === "salary"
+        ? (b.salaryMax ?? 0) - (a.salaryMax ?? 0)
+        : a.postedDaysAgo - b.postedDaysAgo,
     );
   }, [query, category, seniority, remoteOnly, sort]);
 
@@ -67,7 +69,8 @@ export default function JobsPage() {
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               Research, applied AI, infrastructure and data roles from teams hiring across India.
-              Every posting shows its salary in INR, in lakhs per annum, not hidden behind a call.
+              Live listings link to the employer's official job page. Salary ranges are shown in
+              INR, in lakhs per annum, when the employer shares them.
             </p>
 
             <form
