@@ -16,9 +16,10 @@ export default function AboutPage() {
           About AI Jobs India
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          AI Jobs India is a focused jobs board for AI, machine learning and generative AI work.
-          Every posting shows the salary range, the level and the actual job, so candidates can
-          decide whether to apply before they spend an afternoon on a cover letter.
+          AI Jobs India is a focused jobs board for AI, machine learning and generative AI work
+          across India. Every posting shows the salary range in INR, the level and the actual job,
+          so candidates can decide whether to apply before they spend an afternoon on a cover
+          letter.
         </p>
       </section>
 
@@ -45,9 +46,9 @@ export default function AboutPage() {
         <div className="border-2 border-ink bg-card p-6 shadow-hard-sm">
           <h2 className="font-display text-xl tracking-tight">For candidates</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            Search by role, discipline and level, filter to remote work, and sort by salary. No
-            account is required to browse or apply, and the salary is on the posting instead of
-            behind a recruiter call.
+            Search by role, discipline, level or city, filter to remote work, and sort by salary.
+            No account is required to browse or apply, and every Indian role shows its salary in
+            INR, in lakhs per annum, instead of hiding it behind a recruiter call.
           </p>
         </div>
         <div className="border-2 border-ink bg-card p-6 shadow-hard-sm">
@@ -64,7 +65,7 @@ export default function AboutPage() {
         <h2 className="font-display text-2xl tracking-tight">Principles</h2>
         <ul className="mt-5 space-y-3">
           {[
-            "Salaries are public. A posting without a range is not a complete posting.",
+            "Salaries are public. A posting without an INR salary range is not a complete posting.",
             "Roles are described by the work, not by buzzwords.",
             "Featured placement is paid and clearly labelled, never disguised as organic ranking.",
             "The board stays small enough that a candidate can read every role in a sitting.",

@@ -26,6 +26,18 @@ export default function SiteHeader() {
           >
             Find jobs
           </NavLink>
+          <NavLink
+            to="/tools"
+            className={({ isActive }) =>
+              `px-2 py-1.5 text-sm transition-colors ${
+                isActive
+                  ? "font-bold text-ink underline decoration-highlight decoration-[3px] underline-offset-[6px]"
+                  : "font-medium text-muted hover:text-ink"
+              }`
+            }
+          >
+            Tools
+          </NavLink>
           <Link
             to="/post"
             className="inline-flex items-center gap-1.5 border-2 border-ink bg-highlight px-3 py-1.5 text-sm font-bold tracking-[0.06em] text-ink uppercase shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"

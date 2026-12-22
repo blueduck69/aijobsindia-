@@ -249,7 +249,7 @@ export default function PostJobPage() {
                 id="company"
                 name="company"
                 required
-                placeholder="Northwind AI"
+                placeholder="Kaveri AI"
                 className={`mt-1.5 ${fieldClass}`}
               />
             </div>
@@ -275,7 +275,7 @@ export default function PostJobPage() {
                 id="location"
                 name="location"
                 required
-                placeholder="Remote (Europe)"
+                placeholder="Bengaluru, Karnataka"
                 className={`mt-1.5 ${fieldClass}`}
               />
             </div>
@@ -344,14 +344,12 @@ export default function PostJobPage() {
                 Currency
               </label>
               <select id="currency" name="currency" className={`mt-1.5 ${fieldClass}`}>
-                <option>USD ($)</option>
-                <option>EUR (€)</option>
-                <option>GBP (£)</option>
+                <option>INR (₹)</option>
               </select>
             </div>
             <div>
               <label htmlFor="salaryMin" className={labelClass}>
-                Salary minimum (per year) *
+                Salary minimum (₹ lakh per year) *
               </label>
               <input
                 id="salaryMin"
@@ -359,13 +357,13 @@ export default function PostJobPage() {
                 type="number"
                 min={0}
                 required
-                placeholder="180000"
+                placeholder="28"
                 className={`mt-1.5 ${fieldClass}`}
               />
             </div>
             <div>
               <label htmlFor="salaryMax" className={labelClass}>
-                Salary maximum (per year) *
+                Salary maximum (₹ lakh per year) *
               </label>
               <input
                 id="salaryMax"
@@ -373,7 +371,7 @@ export default function PostJobPage() {
                 type="number"
                 min={0}
                 required
-                placeholder="240000"
+                placeholder="42"
                 className={`mt-1.5 ${fieldClass}`}
               />
             </div>

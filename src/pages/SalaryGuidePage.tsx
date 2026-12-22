@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { categories, jobs, seniorities } from "../data/jobs";
-import { formatSalary } from "../lib/format";
+import { formatLakhs, formatSalary } from "../lib/format";
 
 type Band = {
   label: string;
@@ -73,11 +73,12 @@ export default function SalaryGuidePage() {
           no hidden numbers
         </p>
         <h1 className="mt-3 font-display text-[clamp(2.2rem,5.5vw,3.75rem)] leading-[0.95] tracking-tight">
-          AI salary guide
+          India AI salary guide
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          Base salary ranges from the roles currently open on the board, grouped by seniority and
-          discipline. All figures are annual base salary in thousands of US dollars, before equity
+          Base salary ranges from the roles currently open on the board in India, grouped by
+          seniority and discipline. All figures are annual base salary in Indian rupees (INR), in
+          lakhs per annum (LPA): ₹10L means ₹10 lakh a year. Figures are base pay, before equity
           and bonus.
         </p>
       </section>
@@ -85,19 +86,19 @@ export default function SalaryGuidePage() {
       <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="border-2 border-ink bg-card p-4 shadow-hard-sm">
           <dt className="text-sm text-muted">Lowest base</dt>
-          <dd className="mt-1 font-display text-2xl tabular-nums">${lowest}k</dd>
+          <dd className="mt-1 font-display text-2xl tabular-nums">{formatLakhs(lowest)}</dd>
         </div>
         <div className="border-2 border-ink bg-card p-4 shadow-hard-sm">
           <dt className="text-sm text-muted">Highest base</dt>
-          <dd className="mt-1 font-display text-2xl tabular-nums">${highest}k</dd>
+          <dd className="mt-1 font-display text-2xl tabular-nums">{formatLakhs(highest)}</dd>
         </div>
         <div className="border-2 border-ink bg-card p-4 shadow-hard-sm">
           <dt className="text-sm text-muted">Average midpoint</dt>
-          <dd className="mt-1 font-display text-2xl tabular-nums">${average}k</dd>
+          <dd className="mt-1 font-display text-2xl tabular-nums">{formatLakhs(average)}</dd>
         </div>
         <div className="border-2 border-ink bg-card p-4 shadow-hard-sm">
           <dt className="text-sm text-muted">Remote average</dt>
-          <dd className="mt-1 font-display text-2xl tabular-nums">${remoteAverage}k</dd>
+          <dd className="mt-1 font-display text-2xl tabular-nums">{formatLakhs(remoteAverage)}</dd>
         </div>
       </dl>
 
@@ -119,9 +120,9 @@ export default function SalaryGuidePage() {
                 <tr key={band.label}>
                   <td className="px-4 py-3 font-semibold">{band.label}</td>
                   <td className="px-4 py-3 tabular-nums">{band.count}</td>
-                  <td className="px-4 py-3 tabular-nums">${band.min}k</td>
-                  <td className="px-4 py-3 tabular-nums">${band.max}k</td>
-                  <td className="px-4 py-3 tabular-nums">${band.average}k</td>
+                  <td className="px-4 py-3 tabular-nums">{formatLakhs(band.min)}</td>
+                  <td className="px-4 py-3 tabular-nums">{formatLakhs(band.max)}</td>
+                  <td className="px-4 py-3 tabular-nums">{formatLakhs(band.average)}</td>
                 </tr>
               ))}
             </tbody>
@@ -147,9 +148,9 @@ export default function SalaryGuidePage() {
                 <tr key={band.label}>
                   <td className="px-4 py-3 font-semibold">{band.label}</td>
                   <td className="px-4 py-3 tabular-nums">{band.count}</td>
-                  <td className="px-4 py-3 tabular-nums">${band.min}k</td>
-                  <td className="px-4 py-3 tabular-nums">${band.max}k</td>
-                  <td className="px-4 py-3 tabular-nums">${band.average}k</td>
+                  <td className="px-4 py-3 tabular-nums">{formatLakhs(band.min)}</td>
+                  <td className="px-4 py-3 tabular-nums">{formatLakhs(band.max)}</td>
+                  <td className="px-4 py-3 tabular-nums">{formatLakhs(band.average)}</td>
                 </tr>
               ))}
             </tbody>
@@ -185,8 +186,8 @@ export default function SalaryGuidePage() {
       <section className="mt-12 border-2 border-ink bg-ink p-6 text-white shadow-hard">
         <h2 className="font-display text-2xl tracking-tight">Hiring for an AI role?</h2>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75">
-          Post a role with a clear salary range and reach candidates who are already looking for
-          their next AI job.
+          Post a role with a clear INR salary range and reach AI candidates across India who are
+          already looking for their next job.
         </p>
         <Link
           to="/post"

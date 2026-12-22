@@ -54,7 +54,7 @@ export default function JobPage() {
               <span>{job.location}</span>
               <span aria-hidden="true" className="h-3 border-l border-line" />
               <span className="font-semibold text-ink tabular-nums">{formatSalary(job)}</span>
-              <span>per year, base</span>
+              <span>per year (INR), base</span>
             </p>
           </header>
 
@@ -108,7 +108,7 @@ export default function JobPage() {
 
         <aside>
           <div className="border-2 border-ink bg-card p-5 shadow-hard lg:sticky lg:top-24">
-            <p className="text-sm text-muted">Base salary</p>
+            <p className="text-sm text-muted">Base salary (INR, LPA)</p>
             <p className="mt-1 font-display text-xl tabular-nums">{formatSalary(job)}</p>
 
             <button

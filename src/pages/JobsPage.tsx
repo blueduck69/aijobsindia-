@@ -66,8 +66,8 @@ export default function JobsPage() {
               people who ship.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              Research, applied AI, infrastructure and data roles from teams that are hiring right
-              now. Salaries are on the posting, not hidden behind a call.
+              Research, applied AI, infrastructure and data roles from teams hiring across India.
+              Every posting shows its salary in INR, in lakhs per annum, not hidden behind a call.
             </p>
 
             <form
@@ -85,7 +85,7 @@ export default function JobsPage() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search roles, teams or skills"
+                placeholder="Search roles, teams, cities or skills"
                 className="min-w-0 flex-1 border-2 border-ink bg-card px-4 py-3 text-base placeholder:text-muted/70"
               />
               <button
@@ -98,7 +98,7 @@ export default function JobsPage() {
 
             <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
               <span className="text-muted">Try</span>
-              {["LLM", "Computer vision", "MLOps", "RLHF"].map((suggestion) => (
+              {["LLM", "Computer vision", "MLOps", "Bengaluru"].map((suggestion) => (
                 <button
                   key={suggestion}
                   type="button"

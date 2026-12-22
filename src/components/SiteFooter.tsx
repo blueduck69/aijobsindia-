@@ -8,6 +8,7 @@ const talentLinks: FooterLink[] = [
   { label: "Remote AI jobs", to: "/" },
   { label: "Salary guide", to: "/salary-guide" },
   { label: "Featured roles", to: "/featured-roles" },
+  { label: "Free tools", to: "/tools" },
 ];
 
 const companyLinks: FooterLink[] = [

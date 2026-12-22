@@ -11,6 +11,7 @@ import PostJobPage from "./pages/PostJobPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import SalaryGuidePage from "./pages/SalaryGuidePage";
 import TermsPage from "./pages/TermsPage";
+import ToolsPage from "./pages/ToolsPage";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/post" element={<PostJobPage />} />
           <Route path="/salary-guide" element={<SalaryGuidePage />} />
           <Route path="/featured-roles" element={<FeaturedRolesPage />} />
+          <Route path="/tools" element={<ToolsPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />

@@ -15,8 +15,9 @@ export default function FeaturedRolesPage() {
           Featured roles
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          Featured roles get a badge, homepage placement and highlighted styling in the job feed.
-          They are chosen by employers, not ranked by an algorithm.
+          Featured roles from teams hiring across India get a badge, homepage placement and
+          highlighted styling in the job feed. They are chosen by employers, not ranked by an
+          algorithm.
         </p>
       </section>
 
